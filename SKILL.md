@@ -29,7 +29,7 @@ disable-model-invocation: true
 
 ### 步骤 2：检查已有纪要
 
-读取当前项目根目录的 `CLAUDE.md`，搜索是否已存在 `<!-- save-context:start: -->` 到 `<!-- save-context:end: -->` 包裹的纪要段落。
+读取当前项目根目录的 `CLAUDE.md`，搜索是否已存在以 `<!-- save-context:start:` 开头、以 `<!-- save-context:end -->` 结尾包裹的纪要段落。
 
 判断"同一项目"的依据（按优先级）：
 1. 纪要中保存的 git remote URL 与当前仓库一致
@@ -77,7 +77,9 @@ disable-model-invocation: true
 <!-- save-context:end -->
 ```
 
-**project_id** 使用 git 仓库名或项目目录名，**git_remote** 从 `git remote get-url origin` 获取（非 git 项目则写 `none`），**repo_root** 使用当前工作目录的绝对路径。
+**project_id** 使用 git 仓库名或项目目录名，**git_remote** 从 `git remote get-url origin` 获取（非 git 项目则写 `none`），**repo_root** 使用 `git rev-parse --show-toplevel` 获取（非 git 项目则使用当前工作目录的绝对路径）。
+
+**JSON 元数据格式要求**：元数据必须生成合法 JSON。Windows 路径中的反斜杠 `\` 必须转为 `/`（如 `C:/Users/...`）。若 `git_remote` 或路径中包含双引号，必须用 `\"` 转义。
 
 **触发关键词的选取原则**：选 3-5 个最能代表该项目的词，用户在对话中提到任意一个就触发询问。避免过于通用的词（如"程序""文件""分析"）。
 
