@@ -1,23 +1,15 @@
 # Save Context — Claude Code 对话上下文持久化技能
 
-将当前对话中的关键决策、阻塞问题、配置状态、重大修改提炼为项目纪要，写入 `CLAUDE.md`，使新对话可以无缝接续。
+将当前对话中的关键决策、阻塞问题、配置状态、重大修改提炼为项目纪要，写入当前项目根目录的 `CLAUDE.md`，使新对话可以无缝接续。
 
 ## 安装
 
-### 方式 1：插件市场
-
-```bash
-# 在 Claude Code 中运行
-/plugin marketplace add piperange/claude-save-context
-/plugin install save-context@piperange
-```
-
-### 方式 2：手动安装
-
-将 `SKILL.md` 复制到：
+将 `SKILL.md` 复制到 Claude Code 的 skills 目录：
 
 - **Windows**: `%USERPROFILE%\.claude\skills\save-context\SKILL.md`
 - **macOS/Linux**: `~/.claude/skills/save-context/SKILL.md`
+
+安装后重启 Claude Code，或输入 `/save-context` 验证是否识别该命令。
 
 ## 触发方式
 
@@ -32,10 +24,13 @@
 2. **去重合并**：检测已有纪要，支持更新（自动剔除过时内容）或覆盖
 3. **关键词触发**：新对话中仅在用户提到相关关键词时才询问是否继续，避免无关对话中打扰
 4. **跨平台**：Windows / macOS / Linux 均可用
+5. **安全写入**：使用 HTML 标记界定纪要边界，更新时不会误删 CLAUDE.md 其他内容
 
 ## 纪要示例
 
 ```markdown
+<!-- save-context:start:{"project_id":"gear-fault-analysis","git_remote":"https://github.com/user/gear-fault.git","repo_root":"C:/Users/user/Desktop/故障下"} -->
+
 ## 项目纪要：齿轮故障分析
 
 > 最后更新：2026-05-23 18:30
@@ -58,6 +53,8 @@
 
 ### 触发规则
 仅在用户提到以上任一触发关键词时，才主动询问是否继续此项目。
+
+<!-- save-context:end -->
 ```
 
 ## 许可证
