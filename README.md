@@ -1,0 +1,65 @@
+# Save Context — Claude Code 对话上下文持久化技能
+
+将当前对话中的关键决策、阻塞问题、配置状态、重大修改提炼为项目纪要，写入 `CLAUDE.md`，使新对话可以无缝接续。
+
+## 安装
+
+### 方式 1：插件市场
+
+```bash
+# 在 Claude Code 中运行
+/plugin marketplace add piperange/claude-save-context
+/plugin install save-context@piperange
+```
+
+### 方式 2：手动安装
+
+将 `SKILL.md` 复制到：
+
+- **Windows**: `%USERPROFILE%\.claude\skills\save-context\SKILL.md`
+- **macOS/Linux**: `~/.claude/skills/save-context/SKILL.md`
+
+## 触发方式
+
+| 方式 | 示例 |
+|------|------|
+| 斜杠命令 | `/save-context` |
+| 自然语言 | "细节记录"、"记录上下文"、"保存项目纪要" |
+
+## 功能
+
+1. **智能提取**：自动回顾对话，按 🔴关键决策 / 🟡当前阻塞 / 🔵配置状态 / 🟢重大修改 四类提炼
+2. **去重合并**：检测已有纪要，支持更新（自动剔除过时内容）或覆盖
+3. **关键词触发**：新对话中仅在用户提到相关关键词时才询问是否继续，避免无关对话中打扰
+4. **跨平台**：Windows / macOS / Linux 均可用
+
+## 纪要示例
+
+```markdown
+## 项目纪要：齿轮故障分析
+
+> 最后更新：2026-05-23 18:30
+> 触发关键词：齿轮, 故障, 啮合刚度, composite, dancan
+
+### 关键决策
+- normal 和 fault 统一使用 energy_stiffness_fault + 零故障参数，确保同一物理模型
+- 势能法刚度通过 get_stiffness_scale() ×2.0 缩放到能量法量级
+
+### 当前阻塞
+- 单齿故障对综合刚度平均影响仅 0.08%，需找更敏感的表征方法
+
+### 配置状态
+- stiffness_config: method='composite'
+- 入口: dancan_fault.m / dancan_normal.m
+
+### 重大修改
+- build_stiffness_table.m: 'normal' 分支改用 energy_stiffness_fault + 零参数
+- phase_portrait.m: 魔法数字相位检测 → 向量化
+
+### 触发规则
+仅在用户提到以上任一触发关键词时，才主动询问是否继续此项目。
+```
+
+## 许可证
+
+MIT License — 详见 [LICENSE](LICENSE)
